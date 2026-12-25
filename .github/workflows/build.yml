@@ -13,6 +13,7 @@ jobs:
         with:
           gradle-version: 8.11.1
       - run: unzip -o "*.zip"
+      - run: sed -i 's/applicationId = "org.jarvis.assistant"/applicationId = "org.jarvis.assistant2"/' JARVIS/app/build.gradle.kts
       - run: gradle assembleDebug
         working-directory: JARVIS
       - uses: actions/upload-artifact@v4
